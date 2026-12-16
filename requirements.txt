@@ -1,0 +1,6 @@
+streamlit
+pandas
+altair
+psycopg2-binary
+pymongo
+google-generativeai

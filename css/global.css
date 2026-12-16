@@ -1,0 +1,252 @@
+/* css/global.css */
+:root {
+    /* Paleta de Colores BioPet Manager */
+    --bg-color: #f4f7f6;
+    --sidebar-bg: #ffffff;
+    --primary-color: #1a73e8; /* Soft modern blue */
+    --text-main: #202124;
+    --text-muted: #5f6368;
+    --card-bg: #ffffff;
+    
+    /* Colores del Asistente (Alertas) */
+    --alert-critical-bg: #fce8e6;
+    --alert-critical-text: #c5221f;
+    --alert-warning-bg: #fef7e0;
+    --alert-warning-text: #e37400;
+    --alert-info-bg: #e8f0fe;
+    --alert-info-text: #1967d2;
+    
+    /* Sombras Glassmorphism/Modernas */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-hover: 0 10px 20px rgba(0,0,0,0.15);
+    
+    --border-radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --------------------------
+   ESTRUCTURA DE LA APLICACIÓN
+   -------------------------- */
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Barra Lateral (Sidebar) --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.sidebar-logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--text-muted);
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+}
+
+.nav-item.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* --- Contenido Principal --- */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.top-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+/* --------------------------
+   DASHBOARD DEL CLIENTE
+   -------------------------- */
+
+/* Asistente Inteligente */
+.smart-assistant {
+    margin-bottom: 40px;
+}
+
+.smart-assistant h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: var(--text-muted);
+}
+
+.alerts-container {
+    display: flex;
+    gap: 20px;
+}
+
+.alert-card {
+    flex: 1;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: default;
+}
+
+.alert-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.alert-icon {
+    font-size: 24px;
+}
+
+.alert-info h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.alert-info p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.alert-card.critical { background-color: var(--alert-critical-bg); color: var(--alert-critical-text); }
+.alert-card.warning { background-color: var(--alert-warning-bg); color: var(--alert-warning-text); }
+.alert-card.info { background-color: var(--alert-info-bg); color: var(--alert-info-text); }
+
+/* Tarjetas de Mascotas */
+.pets-section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: var(--text-muted);
+}
+
+.pets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.pet-card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: transparent;
+}
+
+.pet-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    background-size: cover;
+    background-position: center;
+    background-color: #e0e0e0;
+}
+
+/* Fotos de prueba (Unsplash) para que se vea real */
+.pet-photo.max { background-image: url('https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=200&q=80'); }
+.pet-photo.luna { background-image: url('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=200&q=80'); }
+
+.pet-details h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.pet-details p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: #1557b0;
+}
