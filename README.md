@@ -4,7 +4,8 @@ Plataforma web de gestión de salud animal que conecta a dueños de mascotas y v
 
 Trabajo final de **Ciencia de Datos para Medicina I** · Ingeniería Biomédica · Universidad Austral · 2026
 
-![Arquitectura de persistencia políglota](imagenes/arquitectura.png)
+<img width="1100" height="619" alt="arquitectura" src="https://github.com/user-attachments/assets/2fa80477-31fc-450a-b586-cbd1a2e9d38d" />
+
 
 ## Problema
 
